@@ -1,18 +1,16 @@
 # astro-art-portfolio
 
-[![Main](https://github.com/EmaSuriano/astro-art-portfolio/actions/workflows/main.yml/badge.svg)](https://github.com/EmaSuriano/astro-art-portfolio/actions/workflows/main.yml)
-![Dependabot Status](https://badgen.net/github/dependabot/EmaSuriano/astro-art-portfolio)
-[![Netlify Status](https://api.netlify.com/api/v1/badges/8d66fa66-0596-4ae2-97ef-bef6134b2681/deploy-status)](https://app.netlify.com/sites/astro-art-portfolio/deploys)
+[![Deploy](https://github.com/JamesMClarke/paulmorganclarke/actions/workflows/main.yml/badge.svg)](https://github.com/JamesMClarke/paulmorganclarke/actions/workflows/main.yml)
 
 > Art portfolio built with **Astro 7** and using Notion API. Astro 7 ready.
 
 Theme by [Ema Suriano](https://github.com/EmaSuriano). Demo content is fictional and generic.
 
-## [Demo ✨](https://astro-art-portfolio.netlify.app)
+## [Live site ✨](https://jamesmclarke.github.io/paulmorganclarke/)
 
 ## Screenshots 📸
 
-Captured from the [live demo](https://astro-art-portfolio.netlify.app) with [shot-scraper](https://github.com/simonw/shot-scraper) via [`shots.yml`](shots.yml) (workflow: [`.github/workflows/screenshots.yml`](.github/workflows/screenshots.yml)). Light and dark for Home and About.
+Captured from the [live site](https://jamesmclarke.github.io/paulmorganclarke/) with [shot-scraper](https://github.com/simonw/shot-scraper) via [`shots.yml`](shots.yml) (workflow: [`.github/workflows/screenshots.yml`](.github/workflows/screenshots.yml)). Light and dark for Home and About.
 
 | Light | Dark |
 | ----- | ---- |
@@ -62,13 +60,16 @@ I added a mechanism to force the theme of the website, in case you don't like th
 
 </details>
 
-## Automate deploy of website 🚀 (Optional)
+## Deploy 🚀
 
-Given that this project is a static website, you are force to trigger a deploy in order to reflect the latest changes inside our Notion database. This process can be easily automatized using many of the existing providers out there.
+The site is deployed to [GitHub Pages](https://jamesmclarke.github.io/paulmorganclarke/) by [`.github/workflows/main.yml`](.github/workflows/main.yml) on every push to `main`.
 
-In my case, I'm currently using [Zapier](https://zapier.com/) due to it provides compability with many services, and in this case with the ones that I need: [Notion](https://zapier.com/apps/notion/integrations) and [Netlify](https://zapier.com/apps/netlify/integrations). I created a [shared zap](https://zapier.com/shared/43559f7a74ff7d4aacb4befe8aa20f5acb88c628) that anyone can start using now!
+One-time setup:
 
-![Zapier template](https://user-images.githubusercontent.com/3399429/207274121-c4ed214e-f45a-47aa-ab36-1b8a0f809b76.png)
+1. In **Settings → Pages**, set the source to **GitHub Actions**.
+2. In **Settings → Secrets and variables → Actions**, add `NOTION_API_KEY` and `DATABASE_ID`. Without them the build uses sample images.
+
+Because the site is static, changes in the Notion database only appear after a new deploy. To redeploy without pushing, run the workflow from the **Actions** tab (**Deploy to GitHub Pages → Run workflow**).
 
 ## Commands 🧞
 

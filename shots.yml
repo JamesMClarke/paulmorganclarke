@@ -1,4 +1,4 @@
-- url: https://astro-art-portfolio.netlify.app/
+- url: https://jamesmclarke.github.io/paulmorganclarke/
   output: screenshots/home-light.png
   width: 1440
   height: 900
@@ -8,7 +8,7 @@
     document.documentElement.classList.add('light');
     document.documentElement.classList.remove('dark');
 
-- url: https://astro-art-portfolio.netlify.app/
+- url: https://jamesmclarke.github.io/paulmorganclarke/
   output: screenshots/home-dark.png
   width: 1440
   height: 900
@@ -18,7 +18,7 @@
     document.documentElement.classList.add('dark');
     document.documentElement.classList.remove('light');
 
-- url: https://astro-art-portfolio.netlify.app/about
+- url: https://jamesmclarke.github.io/paulmorganclarke/about
   output: screenshots/about-light.png
   width: 1440
   height: 900
@@ -28,7 +28,7 @@
     document.documentElement.classList.add('light');
     document.documentElement.classList.remove('dark');
 
-- url: https://astro-art-portfolio.netlify.app/about
+- url: https://jamesmclarke.github.io/paulmorganclarke/about
   output: screenshots/about-dark.png
   width: 1440
   height: 900

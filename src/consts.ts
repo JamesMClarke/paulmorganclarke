@@ -1,6 +1,8 @@
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
+
 export const ROUTES = [
-  { href: "/", label: "Art" },
-  { href: "/about", label: "About" },
+  { href: `${BASE}/`, label: "Art" },
+  { href: `${BASE}/about`, label: "About" },
 ] as const;
 
 // Icons from https://icon-sets.iconify.design

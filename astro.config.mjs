@@ -5,6 +5,8 @@ import icon from "astro-icon";
 
 // https://astro.build/config
 export default defineConfig({
+  site: "https://jamesmclarke.github.io",
+  base: "/paulmorganclarke",
   integrations: [icon()],
   image: {
     // Notion gallery URLs start on github.com / Unsplash, then redirect to CDN hosts.

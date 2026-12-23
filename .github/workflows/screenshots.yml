@@ -2,11 +2,10 @@ name: Screenshots
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths-ignore:
-      - 'screenshots/**'
-      - 'README.md'
+  # Run after the site has been deployed, so screenshots show the new version.
+  workflow_run:
+    workflows: ["Deploy to GitHub Pages"]
+    types: [completed]
 
 concurrency:
   group: screenshots
@@ -18,7 +17,7 @@ permissions:
 jobs:
   shot-scraper:
     runs-on: ubuntu-latest
-    if: ${{ github.event_name == 'workflow_dispatch' || github.actor != 'github-actions[bot]' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -47,9 +46,9 @@ jobs:
       - name: Install Playwright browsers
         run: shot-scraper install
 
-      - name: Wait for Netlify deploy
+      - name: Wait for site to be up
         env:
-          BASE: https://astro-art-portfolio.netlify.app
+          BASE: https://jamesmclarke.github.io/paulmorganclarke
         run: |
           set -e
           for i in $(seq 1 24); do
