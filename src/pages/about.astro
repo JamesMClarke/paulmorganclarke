@@ -17,17 +17,15 @@ const title = `${name} - About`;
       </h1>
     </div>
 
-    <div class="mx-4 w-fit rounded-xl bg-paper-2 py-4 sm:py-8">
-      <div class="max-w-screen-lg px-4 md:px-8">
-        <div class="grid items-center gap-8 sm:grid-cols-2">
-          <div
-            class="flex flex-col items-center justify-center py-8 sm:items-start sm:py-12"
-          >
+    <div class="w-full max-w-screen-xl px-4 md:px-8">
+      <div class="rounded-xl bg-paper-2 px-6 py-8 sm:px-10 sm:py-12 lg:px-14">
+        <div class="grid items-center gap-10 lg:grid-cols-[3fr_2fr] lg:gap-14">
+          <div class="flex flex-col items-center justify-center lg:items-start">
             <p class="mb-4 text-sm font-medium text-accent md:text-base">
               {role}
             </p>
 
-            <div class="mb-8 space-y-4 text-center text-muted sm:text-left md:text-lg">
+            <div class="mb-8 max-w-prose space-y-4 text-center text-muted md:text-lg lg:text-left">
               {about.map((paragraph) => <p>{paragraph}</p>)}
             </div>
 
@@ -39,13 +37,13 @@ const title = `${name} - About`;
           </div>
 
           <div
-            class="relative mx-auto h-fit max-w-xs overflow-hidden rounded-xl bg-paper-2 shadow-lg sm:max-w-md"
+            class="relative mx-auto h-fit w-full max-w-md overflow-hidden rounded-xl bg-paper-2 shadow-lg lg:max-w-none"
           >
             <Image
               src={featured}
               alt={`Cherries, a still life by ${name}`}
-              widths={[400, 800]}
-              sizes="(max-width: 640px) 20rem, 28rem"
+              widths={[480, 960]}
+              sizes="(max-width: 1024px) 28rem, 36rem"
               format="webp"
               class="h-auto w-full"
             />
