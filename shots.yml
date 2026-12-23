@@ -1,4 +1,4 @@
-- url: https://jamesmclarke.github.io/paulmorganclarke/
+- url: https://paulmorganclarke.com/
   output: screenshots/home-light.png
   width: 1440
   height: 900
@@ -8,7 +8,7 @@
     document.documentElement.classList.add('light');
     document.documentElement.classList.remove('dark');
 
-- url: https://jamesmclarke.github.io/paulmorganclarke/
+- url: https://paulmorganclarke.com/
   output: screenshots/home-dark.png
   width: 1440
   height: 900
@@ -18,7 +18,7 @@
     document.documentElement.classList.add('dark');
     document.documentElement.classList.remove('light');
 
-- url: https://jamesmclarke.github.io/paulmorganclarke/about
+- url: https://paulmorganclarke.com/about
   output: screenshots/about-light.png
   width: 1440
   height: 900
@@ -28,7 +28,7 @@
     document.documentElement.classList.add('light');
     document.documentElement.classList.remove('dark');
 
-- url: https://jamesmclarke.github.io/paulmorganclarke/about
+- url: https://paulmorganclarke.com/about
   output: screenshots/about-dark.png
   width: 1440
   height: 900

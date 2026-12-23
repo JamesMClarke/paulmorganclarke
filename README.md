@@ -6,11 +6,11 @@
 
 Theme by [Ema Suriano](https://github.com/EmaSuriano). Demo content is fictional and generic.
 
-## [Live site ✨](https://jamesmclarke.github.io/paulmorganclarke/)
+## [Live site ✨](https://paulmorganclarke.com/)
 
 ## Screenshots 📸
 
-Captured from the [live site](https://jamesmclarke.github.io/paulmorganclarke/) with [shot-scraper](https://github.com/simonw/shot-scraper) via [`shots.yml`](shots.yml) (workflow: [`.github/workflows/screenshots.yml`](.github/workflows/screenshots.yml)). Light and dark for Home and About.
+Captured from the [live site](https://paulmorganclarke.com/) with [shot-scraper](https://github.com/simonw/shot-scraper) via [`shots.yml`](shots.yml) (workflow: [`.github/workflows/screenshots.yml`](.github/workflows/screenshots.yml)). Light and dark for Home and About.
 
 | Light | Dark |
 | ----- | ---- |
@@ -62,7 +62,7 @@ I added a mechanism to force the theme of the website, in case you don't like th
 
 ## Deploy 🚀
 
-The site is deployed to [GitHub Pages](https://jamesmclarke.github.io/paulmorganclarke/) by [`.github/workflows/main.yml`](.github/workflows/main.yml) on every push to `main`.
+The site is deployed to [GitHub Pages](https://paulmorganclarke.com/) by [`.github/workflows/main.yml`](.github/workflows/main.yml) on every push to `main`.
 
 One-time setup:
 
