@@ -1,0 +1,44 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from '../layouts/Layout.astro';
+import { LINKS, PERSONAL_INFO } from '../consts';
+
+const title = `${PERSONAL_INFO.name} - Links`;
+---
+
+<Layout title={title}>
+  <div class="my-8 sm:my-12">
+    <h1 class="font-display mb-4 text-center text-display text-ink md:mb-6">
+      Links
+    </h1>
+    <p class="mx-auto max-w-screen-md px-4 text-center text-muted md:text-lg">
+      Find Paul's work for sale, follow along, or get in touch.
+    </p>
+  </div>
+
+  <ul class="mx-auto flex w-full max-w-xl flex-col gap-3 px-4">
+    {
+      LINKS.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            target={link.href.startsWith('http') && !link.href.startsWith(Astro.site!.origin) ? '_blank' : undefined}
+            rel="me noopener noreferrer"
+            class="group flex items-center gap-4 rounded-xl bg-paper-2 px-5 py-4 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          >
+            <Icon
+              name={link.icon}
+              aria-hidden="true"
+              class="h-6 w-6 shrink-0 text-muted transition-colors group-hover:text-accent"
+              fill="currentColor"
+            />
+            <span class="flex min-w-0 flex-col">
+              <span class="font-medium text-ink">{link.label}</span>
+              <span class="truncate text-sm text-muted">{link.detail}</span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Layout>

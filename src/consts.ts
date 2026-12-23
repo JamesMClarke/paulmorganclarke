@@ -3,45 +3,64 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 export const ROUTES = [
   { href: `${BASE}/`, label: "Art" },
   { href: `${BASE}/about`, label: "About" },
+  { href: `${BASE}/links`, label: "Links" },
 ] as const;
 
 // Icons from https://icon-sets.iconify.design
 export const SOCIAL = [
   {
     label: "Etsy",
+    detail: "Prints and originals for sale",
     href: "https://www.etsy.com/uk/market/paul_morgan_clarke",
     icon: "simple-icons:etsy",
   },
   {
     label: "X",
+    detail: "@PMorganClarke",
     href: "https://x.com/PMorganClarke",
     icon: "simple-icons:x",
   },
   {
     label: "Facebook",
+    detail: "paulmorgan.clarke",
     href: "https://www.facebook.com/paulmorgan.clarke",
     icon: "simple-icons:facebook",
   },
   {
     label: "Bluesky",
+    detail: "@pmorganclarke.bsky.social",
     href: "https://bsky.app/profile/pmorganclarke.bsky.social",
     icon: "simple-icons:bluesky",
   },
   {
     label: "Threads",
+    detail: "@paulmorganclarke",
     href: "https://www.threads.com/@paulmorganclarke",
     icon: "simple-icons:threads",
   },
   {
     label: "Pinterest",
+    detail: "paulmorganc",
     href: "https://uk.pinterest.com/paulmorganc/",
     icon: "simple-icons:pinterest",
   },
   {
     label: "Email",
+    detail: "paulmorganclarke@hotmail.com",
     href: "mailto:paulmorganclarke@hotmail.com",
     icon: "mdi:email-outline",
   },
+] as const;
+
+/** Everything on the Links page: this website, then the socials. */
+export const LINKS = [
+  {
+    label: "Website",
+    detail: "paulmorganclarke.com",
+    href: "https://paulmorganclarke.com/",
+    icon: "mdi:web",
+  },
+  ...SOCIAL,
 ] as const;
 
 export const PERSONAL_INFO = {
