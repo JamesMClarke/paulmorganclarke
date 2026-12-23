@@ -11,7 +11,7 @@ export const SOCIAL = [
   {
     label: "Etsy",
     detail: "Prints and originals for sale",
-    href: "https://www.etsy.com/uk/market/paul_morgan_clarke",
+    href: "https://www.etsy.com/uk/shop/PaulMorganClarke",
     icon: "simple-icons:etsy",
   },
   {
@@ -25,6 +25,12 @@ export const SOCIAL = [
     detail: "paulmorgan.clarke",
     href: "https://www.facebook.com/paulmorgan.clarke",
     icon: "simple-icons:facebook",
+  },
+  {
+    label: "Instagram",
+    detail: "@paulmorganclarke",
+    href: "https://www.instagram.com/paulmorganclarke/",
+    icon: "simple-icons:instagram",
   },
   {
     label: "Bluesky",
