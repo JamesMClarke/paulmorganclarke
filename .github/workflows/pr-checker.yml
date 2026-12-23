@@ -18,7 +18,4 @@ jobs:
       - run: yarn astro check
 
       - run: NODE_OPTIONS="--max-old-space-size=4096" yarn build
-        env:
-          NOTION_API_KEY: ${{secrets.NOTION_API_KEY}}
-          DATABASE_ID: ${{secrets.DATABASE_ID}}
 

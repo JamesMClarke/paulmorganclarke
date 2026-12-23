@@ -1,50 +1,41 @@
 ---
+import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
-import probe from 'probe-image-size';
 import Layout from '../layouts/Layout.astro';
 import { PERSONAL_INFO } from '../consts';
-import { getNotionItems } from '../utils';
+import gallery from '../gallery.json';
 
-const notionItems = await getNotionItems({
-  auth: import.meta.env.NOTION_API_KEY,
-});
+const files = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/gallery/*.{jpg,jpeg,png,webp}',
+  { eager: true },
+);
 
 /** Max CSS width of a masonry column on a large screen (~screen/4). */
 const THUMB_WIDTHS = [360, 720] as const;
 const THUMB_SIZES = '(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw';
 
 const images = await Promise.all(
-  notionItems.reverse().map(async ({ label, href }) => {
-    const size = await probe(href).catch(() => ({
-      width: 800,
-      height: 1200,
-    }));
+  gallery.map(async ({ file, title }) => {
+    const src = files[`../assets/gallery/${file}`]?.default;
+    if (!src) throw new Error(`Missing gallery image: ${file}`);
 
-    // Pass explicit dimensions from probe — GitHub user-attachments fail Astro's inferSize fetch.
-    const widths = THUMB_WIDTHS.filter((w) => w <= size.width);
-    const maxWidth = widths.at(-1) ?? Math.min(THUMB_WIDTHS[0], size.width);
+    const widths = THUMB_WIDTHS.filter((w) => w <= src.width);
+    const thumb = await getImage({
+      src,
+      widths: widths.length > 0 ? [...widths] : [src.width],
+      sizes: THUMB_SIZES,
+      format: 'webp',
+    });
+    // Full-size image for the lightbox.
+    const full = await getImage({ src, format: 'webp', quality: 85 });
 
-    let thumb: {
-      src: string;
-      srcSet: { attribute: string };
-      attributes: { width?: number; height?: number };
-    } | null = null;
-
-    try {
-      thumb = await getImage({
-        src: href,
-        width: size.width,
-        height: size.height,
-        widths: widths.length > 0 ? [...widths] : [maxWidth],
-        sizes: THUMB_SIZES,
-        format: 'webp',
-      });
-    } catch {
-      // Keep build green if a host/redirect still isn't allowlisted; lightbox uses `href`.
-      thumb = null;
-    }
-
-    return { label, href, size, thumb };
+    return {
+      label: title,
+      alt: title === 'Untitled' ? `Untitled painting by ${PERSONAL_INFO.name}` : `${title} by ${PERSONAL_INFO.name}`,
+      href: full.src,
+      size: { width: src.width, height: src.height },
+      thumb,
+    };
   }),
 );
 ---
@@ -84,7 +75,7 @@ const images = await Promise.all(
                   src={image.thumb.src}
                   srcset={image.thumb.srcSet.attribute}
                   sizes={THUMB_SIZES}
-                  alt={image.label}
+                  alt={image.alt}
                   width={image.thumb.attributes.width}
                   height={image.thumb.attributes.height}
                   class="block h-auto w-full"
@@ -95,7 +86,7 @@ const images = await Promise.all(
               ) : (
                 <img
                   src={image.href}
-                  alt={image.label}
+                  alt={image.alt}
                   width={image.size.width}
                   height={image.size.height}
                   class="block h-auto w-full"
@@ -105,11 +96,13 @@ const images = await Promise.all(
                 />
               )}
 
-              <span class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/55 via-ink/15 to-transparent px-3 pb-3 pt-10">
-                <span class="inline-block rounded-lg border border-rule/50 px-2 py-1 text-xs text-paper backdrop-blur-sm md:px-3 md:text-sm">
-                  {image.label}
+              {image.label !== 'Untitled' && (
+                <span class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/55 via-ink/15 to-transparent px-3 pb-3 pt-10">
+                  <span class="inline-block rounded-lg border border-rule/50 px-2 py-1 text-xs text-paper backdrop-blur-sm md:px-3 md:text-sm">
+                    {image.label}
+                  </span>
                 </span>
-              </span>
+              )}
             </span>
           </a>
         ))

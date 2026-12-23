@@ -6,46 +6,69 @@ export const ROUTES = [
 ] as const;
 
 // Icons from https://icon-sets.iconify.design
-// Plausible fictional profiles for the theme-submission persona (Alex Rivera).
 export const SOCIAL = [
   {
-    label: "Instagram",
-    href: "https://www.instagram.com/alexrivera.studio",
-    icon: "mdi:instagram",
+    label: "Etsy",
+    href: "https://www.etsy.com/uk/market/paul_morgan_clarke",
+    icon: "simple-icons:etsy",
   },
   {
-    label: "Behance",
-    href: "https://www.behance.net/alexrivera",
-    icon: "mdi:behance",
+    label: "X",
+    href: "https://x.com/PMorganClarke",
+    icon: "simple-icons:x",
   },
   {
-    label: "Website",
-    href: "https://alexrivera.studio",
-    icon: "mdi:web",
+    label: "Facebook",
+    href: "https://www.facebook.com/paulmorgan.clarke",
+    icon: "simple-icons:facebook",
+  },
+  {
+    label: "Bluesky",
+    href: "https://bsky.app/profile/pmorganclarke.bsky.social",
+    icon: "simple-icons:bluesky",
+  },
+  {
+    label: "Threads",
+    href: "https://www.threads.com/@paulmorganclarke",
+    icon: "simple-icons:threads",
+  },
+  {
+    label: "Pinterest",
+    href: "https://uk.pinterest.com/paulmorganc/",
+    icon: "simple-icons:pinterest",
+  },
+  {
+    label: "Email",
+    href: "mailto:paulmorganclarke@hotmail.com",
+    icon: "mdi:email-outline",
   },
 ] as const;
 
 export const PERSONAL_INFO = {
-  name: "Alex Rivera",
-  title: "Alex Rivera",
+  name: "Paul Morgan Clarke",
+  title: "Paul Morgan Clarke",
   subtitle:
-    "Digital paintings and illustrations exploring color, light, and quiet worlds.",
-  role: "Digital artist",
-  contact: "mailto:hello@alexrivera.art",
-  contactLabel: "Say hello",
-  avatar: "https://api.dicebear.com/9.x/lorelei/svg?seed=AlexRivera",
-  about: `Alex Rivera is a digital artist working in illustration and mixed media — layering texture, saturated color, and soft atmosphere into scenes that feel half-remembered. This gallery collects recent work spanning portraiture, landscape, and speculative worlds.`,
+    "Paintings of the light and landscapes of the North East and the Lake District, in watercolour, egg tempera and acrylic.",
+  role: "Artist & lecturer",
+  contact: "mailto:paulmorganclarke@hotmail.com",
+  contactLabel: "Get in touch",
+  about: [
+    "Paul Morgan Clarke was born in the North East of England and studied Fine Art in Sunderland. Since graduating he has combined lecturing at Sunderland College with working as a practising artist.",
+    "His work has been exhibited in England, Wales, Scotland, Ireland and Norway, from the Northern Open Exhibition on Tyneside in 1986 to the Royal Institute of Painters in Watercolour at the Mall Galleries, London, and the Royal Scottish Academy, Edinburgh. He has won the John Laing prize, the Silver Longboat and a major prize sponsored by Shell UK, and his etchings were published by Macdonald Orbis in Learn to Print.",
+    "His paintings are held in private collections. Whether the subject is a landscape or an interior, he aims to capture the mood and atmosphere created by the fall of light.",
+  ],
 } as const;
 
 export const SEO_INFO = [
   {
     name: "description",
     content:
-      "Digital art portfolio of Alex Rivera — illustration, mixed media, and quiet painted worlds.",
+      "Paul Morgan Clarke — landscape and still-life paintings of the North East of England and the Lake District in watercolour, egg tempera and acrylic.",
   },
   {
     name: "keywords",
-    content: "Alex Rivera, digital art, illustration, mixed media, art portfolio",
+    content:
+      "Paul Morgan Clarke, artist, watercolour, egg tempera, acrylic, landscape painting, Teesdale, Weardale, Lake District, Northumberland",
   },
   { name: "author", content: PERSONAL_INFO.name },
 ];
