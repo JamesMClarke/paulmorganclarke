@@ -22,11 +22,11 @@
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.9.3",
-    "vite": "^8.4.4"
+    "vite": "^8.4.6"
   },
   "dependencies": {
     "@iconify-json/mdi": "^1.2.3",
-    "@iconify-json/simple-icons": "^1.2.107",
-    "astro": "^7.5.2"
+    "@iconify-json/simple-icons": "^1.2.108",
+    "astro": "^7.5.4"
   }
 }
